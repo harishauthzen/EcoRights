@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f8fc" />
+  <meta name="description"
+    content="Aerion Intelligence — AI-powered Autonomous quadruped robots engineered for inspection, security, industrial operations, and challenging environments." />
+  <title>EcoRights</title>
+  <link rel="icon" type="image/png" href="assets/logo-2.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__panel">
+      <div class="boot__mark">
+        <img src="assets/logo-2.jpeg" alt="" class="boot__logo logo-readable" />
+      </div>
+      <p class="boot__label">Intelligent Quadruped Robots</p>
+      <div class="boot__bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="EcoRights home">
+      <span class="brand__mark-wrap">
+        <img src="assets/logo-2.jpeg" alt="" class="brand__mark logo-readable" width="40" height="40" />
+      </span>
+      <span class="brand__text">EcoRights</span>
+    </a>
+    <!-- <div class="header__status" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>SYS // LIVE</span>
+      <span class="header__clock" id="clock">00:00:00</span>
+    </div> -->
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#solutions" data-nav>Solutions</a>
+      <a href="#industries" data-nav>Industries</a>
+      <a href="#technology" data-nav>Technology</a>
+      <a href="#how-it-works" data-nav>Process</a>
+      <a href="#faq" data-nav>FAQ</a>
+      <!-- <a href="#contact" class="nav__cta" data-magnetic>Book Demo</a> -->
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero__stage">
+        <div class="hero__visual" id="heroVisual">
+          <div class="hud hud--tl" aria-hidden="true"></div>
+          <div class="hud hud--tr" aria-hidden="true"></div>
+          <div class="hud hud--bl" aria-hidden="true"></div>
+          <div class="hud hud--br" aria-hidden="true"></div>
+
+          <svg class="hero__radar" viewBox="0 0 600 600" aria-hidden="true">
+            <defs>
+              <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#4db0ff" stop-opacity="0.22" />
+                <stop offset="55%" stop-color="#1e6fd9" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#f4f8fc" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="300" r="280" fill="url(#radarGlow)" />
+            <circle class="radar-ring" cx="300" cy="300" r="90" fill="none" stroke="rgba(77,176,255,0.25)"
+              stroke-width="1" />
+            <circle class="radar-ring" cx="300" cy="300" r="160" fill="none" stroke="rgba(77,176,255,0.18)"
+              stroke-width="1" />
+            <circle class="radar-ring" cx="300" cy="300" r="230" fill="none" stroke="rgba(77,176,255,0.12)"
+              stroke-width="1" />
+            <circle class="radar-ring" cx="300" cy="300" r="280" fill="none" stroke="rgba(77,176,255,0.2)"
+              stroke-width="1.2" stroke-dasharray="4 10" />
+            <g class="radar-sweep">
+              <path d="M300 300 L300 20 A280 280 0 0 1 520 180 Z" fill="rgba(77,176,255,0.12)" />
+            </g>
+            <line x1="300" y1="20" x2="300" y2="580" stroke="rgba(77,176,255,0.08)" />
+            <line x1="20" y1="300" x2="580" y2="300" stroke="rgba(77,176,255,0.08)" />
+          </svg>
+
+          <div class="hero__logo-orbit">
+            <div class="orbit-ring orbit-ring--a"></div>
+            <div class="orbit-ring orbit-ring--b"></div>
+            <div class="orbit-ring orbit-ring--c"></div>
+            <div class="logo-plate logo-plate--hero" aria-hidden="true"></div>
+            <img src="assets/logo-t.png" alt="Aerion Intelligence" class="hero__logo logo-readable" id="heroLogo"
+              width="640" height="640" />
+          </div>
+
+          <div class="hero__telemetry" aria-hidden="true">
+            <div class="tele tele--1"><span>LAT</span><strong id="teleLat">0.00</strong></div>
+            <div class="tele tele--2"><span>SIG</span><strong id="teleSig">98.4%</strong></div>
+            <div class="tele tele--3"><span>NODE</span><strong>A-01</strong></div>
+            <div class="tele tele--4"><span>VEC</span><strong id="teleVec">NNE</strong></div>
+          </div>
+        </div>
+
+        <div class="hero__copy">
+          <p class="hero__chip"><span class="live-dot"></span>Certification in Autonomous Robotics & AI</p>
+          <h1 class="hero__title">
+            <span class="line"><span>Intelligent Quadruped </span></span>
+            <span class="line"><span>Robots for</span></span>
+            <span class="line line--accent"><span>The Real &amp; World.</span></span>
+          </h1>
+          <p class="hero__lede">
+            Autonomous quadruped robots engineered for inspection, security, industrial operations, and challenging
+            environments.
+          </p>
+          <div class="hero__actions">
+            <a href="#solutions" class="btn btn--primary" data-magnetic>
+              <span>Learn More</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
+            <a href="mailto:info@ecorightstech.com" class="btn btn--ghost" data-magnetic>Talk to an Expert</a>
+          </div>
+          <p class="hero__tag">INTELLIGENCE ABOVE. IMPACT BELOW.</p>
+        </div>
+      </div>
+
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>INTELLIGENT</span><i></i>
+          <span>AUTONOMOUS</span><i></i>
+          <span>AGILE</span><i></i>
+
+          <span>INTELLIGENT</span><i></i>
+          <span>AUTONOMOUS</span><i></i>
+          <span>AGILE</span><i></i>
+
+          <span>INTELLIGENT</span><i></i>
+          <span>AUTONOMOUS</span><i></i>
+          <span>AGILE</span><i></i>
+
+          <span>INTELLIGENT</span><i></i>
+          <span>AUTONOMOUS</span><i></i>
+          <span>AGILE</span><i></i>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="trust-ribbon" aria-label="Trust signals">
+      <div class="trust-ribbon__inner">
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">◆</span>Certification in AI & Robotics
+        </div>
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">☎</span> Dedicated Support</div>
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">✓</span> Enterprise Solutions</div>
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">✈</span> Industrial UAV Fleet</div>
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">⚡</span> Fast Development</div>
+        <div class="trust-item"><span class="trust-item__icon" aria-hidden="true">◈</span> AI Analytics</div>
+      </div>
+    </section>
+
+    <section class="future-goals"  id="futuregoals">
+      <div class="future-container">
+        
+        <div class="future-header" data-reveal>
+          <span class="future-label">OUR FUTURE VISION</span>
+          <h2>Future Goals</h2>
+          <p>
+            Expanding environmental protection to places where conventional
+            cleaning is difficult, dangerous, or impossible.
+          </p>
+        </div>
+
+        <div class="future-grid" data-reveal>
+          <div class="future-card future-water">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+              <span class="card-number">01</span>
+              <!-- <div class="card-icon">🌊</div> -->
+              <h3>Water Bodies &amp; Marine Ecosystems</h3>
+              <p class="card-tags">
+                Rivers · Lakes · Ponds · Seas · Oceans
+              </p>
+              <p>
+                We aim to expand our environmental solutions across a wider
+                range of water bodies — from rivers, lakes, and ponds to
+                seas and, in the future, oceans.
+              </p>
+              <p>
+                Our goal is to support cleaner aquatic ecosystems by
+                addressing waste and pollution in locations that are
+                challenging to access through conventional methods.
+              </p>
+              <a href="#contact" class="future-link">
+                Explore Our Vision →
+              </a>
+            </div>
+          </div>
+          <div class="future-card future-land">
+            <div class="card-overlay"></div>
+            <div class="card-content">
+              <span class="card-number">02</span>
+              <!-- <div class="card-icon">⛰️</div> -->
+              <h3>Remote &amp; Natural Landscapes</h3>
+              <p class="card-tags">
+                Hills · Grasslands · Mountains
+              </p>
+              <p>
+                Our future initiatives will extend toward difficult
+                terrains and natural landscapes where traditional cleaning
+                operations are limited.
+              </p>
+
+              <a href="#contact" class="future-link">
+                Learn More →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="future-cta" data-reveal>
+
+          <div class="cta-content">
+            <span class="future-label">OUR COMMITMENT</span>
+
+            <h3>
+              Clean the places<br />
+              <span>humans can't reach.</span>
+            </h3>
+
+            <p>
+              No place should remain polluted simply because it is difficult
+              to reach. We are working toward a future where technology and
+              innovation can help clean and protect even the most challenging
+              environments.
+            </p>
+          </div>
+
+          <div class="cta-contact">
+            <p>Have you found a difficult-to-access polluted location?</p>
+
+            <a href="tel:9825529100" class="contact-item">
+              <span>📞</span>
+              <div>
+                <small>CALL US</small>
+                <strong>9825529100</strong>
+              </div>
+            </a>
+
+            <a href="mailto:info@ecorightstech.com" class="contact-item">
+              <span>✉️</span>
+              <div>
+                <small>EMAIL US</small>
+                <strong>info@ecorightstech.com</strong>
+              </div>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section industries" id="industries">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Industries</p>
+        <h2>Industries We <span class="text-accent">Empower</span></h2>
+        <p class="section__lede section__lede--center">Helping enterprises improve efficiency, safety and operational
+          intelligence.</p>
+      </div>
+      <div class="industry-grid">
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/construction.jpg" alt="Construction site aerial view" />
+            <span class="industry-card__badge" aria-hidden="true">▣</span>
+          </div>
+          <h3>Construction</h3>
+          <ul>
+            <li>Drone progress tracking</li>
+            <li>Site volumetric analysis</li>
+            <li>Safety compliance audits</li>
+          </ul>
+        </article>
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/infrastructure.jpg" alt="Infrastructure bridge aerial view" />
+            <span class="industry-card__badge" aria-hidden="true">⌂</span>
+          </div>
+          <h3>Infrastructure</h3>
+          <ul>
+            <li>Bridge inspection</li>
+            <li>Highway corridor mapping</li>
+            <li>Structural defect detection</li>
+          </ul>
+        </article>
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/solar.jpg" alt="Solar energy farm aerial view" />
+            <span class="industry-card__badge" aria-hidden="true">⚡</span>
+          </div>
+          <h3>Solar &amp; Energy</h3>
+          <ul>
+            <li>Solar panel inspection</li>
+            <li>Thermal hotspot detection</li>
+            <li>Plant performance analytics</li>
+          </ul>
+        </article>
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/agriculture.jpg" alt="Agricultural fields aerial view" />
+            <span class="industry-card__badge" aria-hidden="true">❀</span>
+          </div>
+          <h3>Agriculture</h3>
+          <ul>
+            <li>Crop health monitoring</li>
+            <li>Precision spraying</li>
+            <li>NDVI analysis</li>
+          </ul>
+        </article>
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/mining.jpg" alt="Mining operation aerial view" />
+            <span class="industry-card__badge" aria-hidden="true">▲</span>
+          </div>
+          <h3>Mining</h3>
+          <ul>
+            <li>Terrain mapping</li>
+            <li>Stockpile measurement</li>
+            <li>Safety monitoring</li>
+          </ul>
+        </article>
+        <article class="industry-card" data-reveal>
+          <div class="industry-card__media">
+            <img src="assets/industries/security.jpg" alt="Secure facility aerial night view" />
+            <span class="industry-card__badge" aria-hidden="true">⬡</span>
+          </div>
+          <h3>Security &amp; Surveillance</h3>
+          <ul>
+            <li>Perimeter security</li>
+            <li>Critical infrastructure watch</li>
+            <li>Emergency response</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section solutions" id="solutions">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Solutions</p>
+        <h2>Intelligent Quadruped <span class="text-accent">Robots</span></h2>
+        <p class="section__lede section__lede--center">From industrial inspection to autonomous surveillance, EcoRights
+          robotic dogs combine mobility, AI, and advanced sensing to perform missions in environments where traditional
+          systems—and sometimes humans—cannot.</p>
+      </div>
+      <div class="solution-grid">
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">◎</span>
+          <h3>Industrial Inspection</h3>
+          <p>The robotic dog can autonomously patrol factories, plants, warehouses, and industrial facilities.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">♨</span>
+          <h3>Security & Surveillance</h3>
+          <p>The robot can act as a mobile security platform, continuously monitoring large or difficult-to-access
+            areas.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">⧉</span>
+          <h3>Infrastructure Monitoring</h3>
+          <p>The robotic dog can inspect infrastructure such as bridges, tunnels, construction sites, utilities, and
+            other facilities.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">▦</span>
+          <h3>Search & Rescue</h3>
+          <p>A quadruped robot can be useful in environments that may be unsafe or inaccessible for rescue personnel.
+          </p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">▣</span>
+          <h3>Hazardous Environment Operations</h3>
+          <p>The robot can be equipped with specialized sensors to monitor environments where exposure may be dangerous.
+          </p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">⬡</span>
+          <h3>Autonomous Data Collection</h3>
+          <p>The collected information can then be analyzed to identify abnormalities and support maintenance or
+            operational decisions.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">❀</span>
+          <h3>Construction & Site Monitoring</h3>
+          <p>Use the robotic dog to continuously monitor construction sites, track progress, and inspect areas that may
+            be difficult or unsafe for workers to access.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+        <article class="solution-card" data-reveal>
+          <span class="solution-card__icon" aria-hidden="true">◉</span>
+          <h3>Remote Operations & Teleoperation</h3>
+          <p>Allow operators to control and monitor the robotic dog remotely, making it possible to perform missions
+            from a safe or centralized location.</p>
+          <a href="#contact" class="text-link">Learn More →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="tech-band" id="technology">
+      <div class="tech-band__intro" data-reveal>
+        <p class="eyebrow">Technology</p>
+        <h2>AI That Works in <span class="text-accent">the Field</span></h2>
+        <p>An integrated intelligence stack — from onboard perception to enterprise reporting.</p>
+      </div>
+      <div class="tech-grid">
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">⌘</span>
+          <h3>AI-Powered Intelligence</h3>
+          <p>AI helps the robotic dog understand its surroundings and make smart decisions.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">♨</span>
+          <h3>Autonomous Navigation</h3>
+          <p>The robot can move and find its way without constant human control.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">▦</span>
+          <h3>LiDAR & Sensors</h3>
+          <p>Sensors help the robot detect objects, people, walls, and obstacles around it.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">∿</span>
+          <h3>Obstacle Avoidance</h3>
+          <p>The robot can detect obstacles and change its path to avoid them.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">☁</span>
+          <h3>Real-Time Monitoring</h3>
+          <p>Operators can see live video and sensor information while the robot is working.</p>
+        </article>
+        <article class="tech-card" data-reveal>
+          <span class="tech-card__icon" aria-hidden="true">⤓</span>
+          <h3>Remote Control</h3>
+          <p>Humans can control and operate the robot from a safe distance when needed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section how" id="how-it-works">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">How It Works</p>
+        <h2>From sensing the environment to <span class="text-accent">Completing Missions</span></h2>
+      </div>
+      <div class="how-rail">
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">01</span>
+          <h3>Sense the Environment</h3>
+          <p>Cameras and sensors scan the surroundings to understand objects, people, terrain, and obstacles.</p>
+        </article>
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">02</span>
+          <h3>Understand & Analyze</h3>
+          <p>AI processes the collected information and identifies what is happening around the robot.</p>
+        </article>
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">03</span>
+          <h3>Plan the Path</h3>
+          <p>The robot calculates a safe and efficient route to reach its destination or complete its task.</p>
+        </article>
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">04</span>
+          <h3>Move & Balance</h3>
+          <p>Smart motors and control systems coordinate the legs, allowing the robot to walk, climb, turn, and maintain
+            balance.</p>
+        </article>
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">05</span>
+          <h3>Perform the Mission</h3>
+          <p>The robotic dog carries out tasks such as inspection, monitoring, surveillance, or data collection.</p>
+        </article>
+        <article class="how-step" data-reveal>
+          <span class="how-step__num">06</span>
+          <h3>Report the Results</h3>
+          <p>The robot sends images, videos, sensor readings, and mission data to the operator for monitoring and
+            analysis.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta-banner" id="cta">
+      <div class="cta-banner__inner" data-reveal>
+        <h2>Ready to Transform & Boost Your Works?</h2>
+        <p>Book a free consultation with our robotics experts and discover how EcoRights robotic dogs can improve
+          efficiency, reduce costs, and enhance operational safety.</p>
+        <div class="cta-banner__actions">
+          <a href="#contact" class="btn btn--on-dark" data-magnetic>Book Demo →</a>
+          <a href="mailto:info@ecorightstech.com" class="btn btn--ghost-light" data-magnetic>Contact Expert</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2>Frequently Asked <span class="text-accent">Questions</span></h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details class="faq-item" open>
+          <summary>What kind of tasks can it perform?</summary>
+          <p>The robotic dog can perform inspections, surveillance, monitoring, data collection, environmental sensing,
+            and other customized robotic missions.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What sensors does the robotic dog use?</summary>
+          <p>Depending on the configuration, it can use cameras, LiDAR, depth sensors, thermal cameras, and other
+            specialized sensors for navigation and inspection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does a robotic dog work?</summary>
+          <p>It uses AI, cameras, sensors, and advanced motors to understand its environment, navigate safely, and
+            perform assigned tasks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does it require a human operator?</summary>
+          <p>It can operate autonomously for predefined missions, while an operator can take control whenever required.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Can it work indoors and outdoors?</summary>
+          <p>Yes. The robotic dog can be designed to operate in both indoor facilities and outdoor environments.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is it safe to operate around people?</summary>
+          <p>Safety systems, sensors, and controlled movement help the robot operate responsibly around people and
+            obstacles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What industries can benefit from robotic dogs?</summary>
+          <p>Manufacturing, construction, energy, security, infrastructure, logistics, emergency response, and many
+            other industries can benefit.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section__head section__head--center" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2>Request a Free <span class="text-accent">Consultation</span></h2>
+        <p class="section__lede section__lede--center">Reach our enterprise team directly — we respond within one
+          business day.</p>
+      </div>
+      <div class="contact-chips" data-reveal>
+        <a class="contact-chip" href="tel:+919825529100" data-magnetic-soft>
+          <span>Phone</span>
+          <strong>+91 9825529100</strong>
+        </a>
+        <a class="contact-chip" href="mailto:info@ecorightstech.com" data-magnetic-soft>
+          <span>Email</span>
+          <strong>info@ecorightstech.com</strong>
+        </a>
+        <div class="contact-chip">
+          <span>Business Hours</span>
+          <strong>Mon–Sun · 9:00 AM – 9:00 PM IST</strong>
+        </div>
+      </div>
+      <div class="contact-actions" data-reveal>
+        <a href="mailto:info@ecorightstech.com" class="btn btn--primary" data-magnetic>
+          <span>Email Us</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </a>
+        <a href="tel:+919825529100" class="btn btn--ghost" data-magnetic>Call Now</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--rich">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <div class="footer__brand">
+          <span class="brand__mark-wrap brand__mark-wrap--lg">
+            <img src="assets/logo-2.jpeg" alt="Aerion Intelligence" class="logo-readable" width="56" height="56" />
+          </span>
+          <div>
+            <strong>ECORIGHTS INTELLIGENCE</strong>
+            <span>Loyal · Agile · Autonomous</span>
+          </div>
+        </div>
+        <p class="footer-copy">Our advanced robotic dogs combine AI, autonomous navigation, and smart sensing to operate
+          in challenging real-world environments.</p>
+        <a class="footer-mail" href="mailto:info@ecorightstech.com">info@ecorightstech.com →</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#how-it-works">Process</a>
+        <a href="#futuregoals">Future Goals</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Solutions</h4>
+        <a href="#solutions">Inspection</a>
+        <a href="#solutions">Surveying</a>
+        <a href="#solutions">LiDAR</a>
+        <a href="#solutions">Thermal</a>
+      </div>
+      <div>
+        <h4>Industries</h4>
+        <a href="#industries">Construction</a>
+        <a href="#industries">Solar</a>
+        <a href="#industries">Agriculture</a>
+        <a href="#industries">Mining</a>
+        <a href="#robotics">Robotics</a>
+        <a href="#industries">Infrastructure</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer__meta">© <span id="year"></span> EcoRights. All rights reserved.</p>
+      <a href="#contact">Book Demo</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
